@@ -2,7 +2,7 @@ import uuid
 import enum
 from datetime import datetime
 from typing import TYPE_CHECKING
-from sqlalchemy import Column, Enum, String, Text, DateTime, func, ForeignKey
+from sqlalchemy import Enum, String, Text, DateTime, func, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.base import Base
 
