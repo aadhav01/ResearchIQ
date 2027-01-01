@@ -12,5 +12,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+work_summary_*.txt
 .env*
 !.env.example
