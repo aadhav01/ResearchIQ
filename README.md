@@ -5,7 +5,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2F18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/aadhav01/ResearchIQ/actions/workflows/ci.yml/badge.svg)](https://github.com/aadhav01/ResearchIQ/actions/workflows/ci.yml)
 
 ResearchIQ is a full-stack research intelligence platform that helps researchers discover scholarly papers, extract structured AI-powered paper analyses, synthesize cross-paper relationships and gaps, visualize interactive research maps, and generate grounded Markdown research reports backed by PostgreSQL.
 
