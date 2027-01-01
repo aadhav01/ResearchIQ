@@ -1,6 +1,38 @@
 # ResearchIQ
 
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2F18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+
 ResearchIQ is a full-stack research intelligence platform that helps researchers discover scholarly papers, extract structured AI-powered paper analyses, synthesize cross-paper relationships and gaps, visualize interactive research maps, and generate grounded Markdown research reports backed by PostgreSQL.
+
+---
+
+## System Architecture
+
+```mermaid
+graph LR
+    User["Researcher (Browser)"] --> Frontend["Frontend<br/>React 19 + Vite + TypeScript"]
+    Frontend -->|"REST JSON (/api)"| Backend["Backend<br/>FastAPI + SQLAlchemy"]
+    Backend --> DB["PostgreSQL<br/>Projects, Papers, Analyses,<br/>Relationships, Insights, Reports"]
+    Backend --> S2["Semantic Scholar API<br/>Live Scholarly Discovery"]
+    Backend --> OR["OpenRouter API<br/>Paper Analysis & Synthesis"]
+```
+
+---
+
+## Screenshots
+
+| Overview & Dashboard | Search & Discovery |
+| --- | --- |
+| ![ResearchIQ Overview Dashboard](docs/screenshots/overview.png) | ![ResearchIQ Search and Discovery](docs/screenshots/search-discovery.png) |
+
+| Interactive Research Map | Grounded Reports & Dossiers |
+| --- | --- |
+| ![ResearchIQ Research Map](docs/screenshots/research-map.png) | ![ResearchIQ Reports](docs/screenshots/reports.png) |
 
 ---
 
@@ -23,7 +55,7 @@ ResearchIQ is a full-stack research intelligence platform that helps researchers
 | **Backend** | Python 3.10+, FastAPI, Pydantic v2, Uvicorn, HTTPX |
 | **Database & Migrations** | PostgreSQL, SQLAlchemy 2.0, Alembic, `psycopg` v3 |
 | **AI & Scholarly APIs** | OpenRouter API (OpenAI-compatible chat completions), Semantic Scholar Graph API |
-| **Testing** | Pytest, FastAPI `TestClient` (isolated `researchiq_test` PostgreSQL DB) |
+| **Testing & CI** | Pytest, FastAPI `TestClient` (isolated `researchiq_test` PostgreSQL DB), GitHub Actions |
 
 ---
 
@@ -31,6 +63,8 @@ ResearchIQ is a full-stack research intelligence platform that helps researchers
 
 ```text
 Research_Iq/
+├── .github/workflows/ci.yml      # GitHub Actions CI (frontend build + backend pytest)
+├── docs/screenshots/             # Curated UI screenshots embedded in README
 ├── backend/
 │   ├── alembic/                  # Database migrations (Alembic)
 │   ├── app/
@@ -56,6 +90,7 @@ Research_Iq/
 │   └── App.tsx                   # Screen routing and active project state
 ├── RESEARCHIQ_FINAL_REPORT/      # Project report document, diagrams, and screenshots
 ├── .env.example                  # Frontend environment variable template
+├── LICENSE                       # MIT License
 └── package.json                  # Node.js scripts and dependencies
 ```
 
@@ -173,4 +208,10 @@ pytest
 
 ## Documentation
 
-Project report, system diagrams, and UI screenshots are located in [`RESEARCHIQ_FINAL_REPORT/`](RESEARCHIQ_FINAL_REPORT/).
+Project report, system diagrams, and full UI screenshots are located in [`RESEARCHIQ_FINAL_REPORT/`](RESEARCHIQ_FINAL_REPORT/).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
